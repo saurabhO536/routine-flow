@@ -15,7 +15,7 @@ const modelUrls: Record<PetType, string> = {
   dog: new URL("../../assets/pets/dog.glb", import.meta.url).href,
   panda: new URL("../../assets/pets/panda.glb", import.meta.url).href,
   fox: new URL("../../assets/pets/fox.glb", import.meta.url).href,
-  dragon: new URL("../../assets/pets/dragon.glb", import.meta.url).href,
+  dragon: new URL("../../assets/pets/dragon.glb", import.meta.url).href, 
 };
 
 function Model({ petType, pointer, mode }: { petType: PetType; pointer: { x: number; y: number }; mode: string }) {
