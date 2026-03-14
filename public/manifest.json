@@ -1,0 +1,33 @@
+{
+  "manifest": {
+    "name": "RoutineFlow",
+    "short_name": "RoutineFlow",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0a0b10",
+    "theme_color": "#3b82f6",
+    "description": "Your daily productivity companion",
+    "icons": [
+      {
+        "src": "/favicon.ico",
+        "sizes": "64x64",
+        "type": "image/x-icon"
+      }
+    ]
+  },
+  "workbox": {
+    "runtimeCaching": [
+      {
+        "urlPattern": "^https://.*\\.supabase\\.co/rest/.*$",
+        "handler": "NetworkFirst",
+        "options": {
+          "cacheName": "api-cache",
+          "expiration": {
+            "maxEntries": 50,
+            "maxAgeSeconds": 86400
+          }
+        }
+      }
+    ]
+  }
+}

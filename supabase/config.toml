@@ -1,0 +1,4 @@
+project_id = "zunjihgfsaojulqygzgi"
+
+[functions.ai-suggestions]
+verify_jwt = false

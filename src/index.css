@@ -1,0 +1,240 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 204 60% 97%;
+    --foreground: 220 31% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 31% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 31% 12%;
+    --primary: 205 89% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 45% 94%;
+    --secondary-foreground: 220 31% 12%;
+    --muted: 206 36% 92%;
+    --muted-foreground: 221 17% 38%;
+    --accent: 194 93% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 205 38% 84%;
+    --input: 205 38% 86%;
+    --ring: 194 93% 40%;
+    --radius: 1rem;
+
+    --accent-pink: 328 84% 61%;
+    --accent-cyan: 188 92% 43%;
+    --accent-blue: 205 89% 45%;
+
+    --sidebar-background: 206 56% 96%;
+    --sidebar-foreground: 222 24% 20%;
+    --sidebar-primary: 205 89% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 91%;
+    --sidebar-accent-foreground: 220 31% 12%;
+    --sidebar-border: 205 38% 84%;
+    --sidebar-ring: 194 93% 40%;
+  }
+
+  .dark {
+    --background: 222 60% 6%;
+    --foreground: 205 40% 96%;
+    --card: 223 52% 9%;
+    --card-foreground: 205 40% 96%;
+    --popover: 223 52% 10%;
+    --popover-foreground: 205 40% 96%;
+    --primary: 194 100% 56%;
+    --primary-foreground: 222 60% 6%;
+    --secondary: 222 38% 13%;
+    --secondary-foreground: 205 40% 96%;
+    --muted: 223 32% 16%;
+    --muted-foreground: 211 24% 66%;
+    --accent: 328 92% 62%;
+    --accent-foreground: 205 40% 96%;
+    --destructive: 0 70% 54%;
+    --destructive-foreground: 205 40% 96%;
+    --border: 223 34% 20%;
+    --input: 223 34% 20%;
+    --ring: 194 100% 56%;
+
+    --accent-pink: 328 92% 62%;
+    --accent-cyan: 184 100% 52%;
+    --accent-blue: 205 100% 64%;
+
+    --sidebar-background: 222 50% 8%;
+    --sidebar-foreground: 211 24% 72%;
+    --sidebar-primary: 194 100% 56%;
+    --sidebar-primary-foreground: 222 60% 6%;
+    --sidebar-accent: 223 36% 16%;
+    --sidebar-accent-foreground: 205 40% 96%;
+    --sidebar-border: 223 34% 18%;
+    --sidebar-ring: 194 100% 56%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    transition: font-size 180ms ease;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Manrope", system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.09), transparent 30%),
+      radial-gradient(circle at 90% 82%, rgba(236, 72, 153, 0.09), transparent 28%);
+    transition: background-color 250ms ease, color 250ms ease;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Sora", "Manrope", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .safe-area-layout {
+    width: 100%;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 1680px;
+    margin-inline: auto;
+  }
+
+  .page-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+
+  .page-narrow {
+    width: 100%;
+    max-width: 920px;
+    margin-inline: auto;
+  }
+
+  .glass-card {
+    @apply border border-white/20 bg-white/10 backdrop-blur-xl rounded-2xl;
+    box-shadow: 0 16px 40px rgba(8, 47, 73, 0.12);
+  }
+
+  .glass-navbar {
+    @apply border border-white/25 bg-white/20 backdrop-blur-xl;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.09);
+  }
+
+  .glass-panel {
+    @apply border border-white/25 bg-white/15 backdrop-blur-xl rounded-xl;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+  }
+
+  .dark .glass-card,
+  .dark .glass-navbar,
+  .dark .glass-panel {
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.2), inset 0 0 0 1px rgba(148, 163, 184, 0.12);
+  }
+
+  .glass-card-glow-pink {
+    @apply glass-card;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 40px -10px hsl(320 100% 60% / 0.25), 0 16px 40px rgba(15, 23, 42, 0.18);
+  }
+
+  .glass-card-glow-blue {
+    @apply glass-card;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 40px -10px hsl(210 100% 60% / 0.28), 0 16px 40px rgba(15, 23, 42, 0.18);
+  }
+
+  .glass-card-glow-cyan {
+    @apply glass-card;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 40px -10px hsl(180 100% 50% / 0.28), 0 16px 40px rgba(15, 23, 42, 0.18);
+  }
+
+  .text-gradient-pink {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(130deg, hsl(328 90% 62%), hsl(285 82% 62%));
+  }
+
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(130deg, hsl(205 92% 56%), hsl(184 100% 52%));
+  }
+
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(130deg, hsl(184 100% 52%), hsl(165 92% 45%));
+  }
+
+  .neon-border {
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.25);
+  }
+
+  .dark .neon-border {
+    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.25);
+  }
+
+  .mono-numbers {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  .progress-ring-track {
+    stroke: hsl(var(--muted));
+    fill: none;
+  }
+
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .floating-gradient {
+    animation: floatGradient 18s ease-in-out infinite alternate;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes floatGradient {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1.05);
+    filter: hue-rotate(18deg);
+  }
+}
